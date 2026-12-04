@@ -76,6 +76,36 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The `blocking` and `async` features are additive and may be enabled together.
 
+## SQLite and `libsqlite3-sys`
+
+`bdk_sqlite` does not pick a [`libsqlite3-sys`] version. [`sqlite-thin`]
+declares the SQLite C functions it calls itself and uses `libsqlite3-sys` only
+to build and link SQLite. It accepts any `libsqlite3-sys` from 0.28 on
+(`>=0.28`) and uses whichever version the rest of your dependency graph
+selects.
+
+`libsqlite3-sys` declares `links = "sqlite3"`, so a build can contain only one
+version of it. Because `bdk_sqlite` accepts so many versions, it does not
+conflict with other crates in your build that depend on `libsqlite3-sys`; they
+all share one `libsqlite3-sys` and one copy of SQLite. If nothing else in the
+graph constrains it, Cargo picks the newest compatible `libsqlite3-sys`
+release. To see which version your build uses, run:
+
+```sh
+cargo tree -i libsqlite3-sys
+```
+
+How SQLite is linked follows the `libsqlite3-sys` features enabled anywhere in
+the graph:
+
+* With `bundled` (the default), SQLite is compiled from source.
+* With default features disabled and `bundled` left off, the system SQLite is
+  linked. Cargo features are additive, so if any other crate enables
+  `libsqlite3-sys/bundled`, SQLite is still compiled from source.
+* For other `libsqlite3-sys` features, such as `bundled-sqlcipher` or
+  `bundled-sqlcipher-vendored-openssl`, add `libsqlite3-sys` as a direct
+  dependency and enable them there.
+
 ## Migrations
 
 Schema migrations are embedded in the crate and applied automatically. Applied
@@ -88,5 +118,6 @@ earlier sqlx-based releases are imported once, read-only, from the legacy
 The Minimum Supported Rust Version (MSRV) is 1.85.0.
 
 [`sqlite-thin`]: https://crates.io/crates/sqlite-thin
+[`libsqlite3-sys`]: https://crates.io/crates/libsqlite3-sys
 [`WalletPersister`]: https://docs.rs/bdk_wallet/latest/bdk_wallet/trait.WalletPersister.html
 [`AsyncWalletPersister`]: https://docs.rs/bdk_wallet/latest/bdk_wallet/trait.AsyncWalletPersister.html
