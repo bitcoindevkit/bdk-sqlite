@@ -20,8 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Replace `sqlx` with [`sqlite-thin`](https://github.com/thesimplekid/cdk/tree/main/crates/sqlite-thin).
-  The dependency is pinned to a git revision until `sqlite-thin` is published to crates.io.
+- Replace `sqlx` with [`sqlite-thin`](https://crates.io/crates/sqlite-thin).
 - `Store::new`, `Store::new_memory`, `Store::migrate`, `Store::write_changeset`, and `Store::read_changeset` are now blocking.
 - The associated read and write methods accept `&sqlite_thin::Connection` instead of `&mut sqlx::SqliteConnection`.
 - `Store::new` accepts a plain path; `sqlite://` URLs are translated for compatibility.

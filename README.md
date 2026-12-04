@@ -87,6 +87,6 @@ earlier sqlx-based releases are imported once, read-only, from the legacy
 
 The Minimum Supported Rust Version (MSRV) is 1.85.0.
 
-[`sqlite-thin`]: https://github.com/thesimplekid/cdk/tree/main/crates/sqlite-thin
+[`sqlite-thin`]: https://crates.io/crates/sqlite-thin
 [`WalletPersister`]: https://docs.rs/bdk_wallet/latest/bdk_wallet/trait.WalletPersister.html
 [`AsyncWalletPersister`]: https://docs.rs/bdk_wallet/latest/bdk_wallet/trait.AsyncWalletPersister.html
